@@ -164,7 +164,7 @@ export const QUESTIONS: Question[] = [
     id: 'obs_diferencias_trato',
     section: SECTIONS[2],
     type: 'likert',
-    label: 'Tengo diferencias de trato hacia el estudiantado según su género.',
+    label: 'Trato al estudiantado de manera equitativa, independientemente de su género.',
     required: true,
     options: LIKERT_OPTIONS,
   },
