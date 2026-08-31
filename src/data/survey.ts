@@ -88,7 +88,7 @@ export const QUESTIONS: Question[] = [
     id: 'semestre',
     section: SECTIONS[0],
     type: 'text',
-    label: '¿En qué semestre o año de la carrera te encuentras (o te encontrabas al momento del practicum)?',
+    label: '¿En qué semestre o año de la carrera te encuentras?',
     required: true,
   },
   {
