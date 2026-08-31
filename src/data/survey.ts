@@ -35,7 +35,6 @@ export const SECTIONS = [
   'Formación docente recibida',
   'Observaciones durante el Practicum',
   'Percepciones y actitudes personales',
-  'Experiencias personales',
   'Experiencias y reflexiones en Educación Física',
   'Comentarios finales',
 ] as const
@@ -228,40 +227,10 @@ export const QUESTIONS: Question[] = [
     options: LIKERT_OPTIONS,
   },
 
-  // Sección 5: Experiencias personales
-  {
-    id: 'exp_discriminacion',
-    section: SECTIONS[4],
-    type: 'yesno',
-    label: '¿Has presenciado o vivido alguna situación de discriminación de género durante tu proceso de practicum?',
-    required: true,
-    options: YESNO_OPTIONS,
-  },
-  {
-    id: 'exp_discriminacion_detalle',
-    section: SECTIONS[4],
-    type: 'textarea',
-    label: 'Si respondiste que sí, ¿podrías describir brevemente la situación? (opcional)',
-    required: false,
-    showWhen: { questionId: 'exp_discriminacion', equals: 'si' },
-  },
-  {
-    id: 'exp_apoyo_institucional',
-    section: SECTIONS[4],
-    type: 'single',
-    label: '¿Has recibido apoyo de tu institución (universidad o centro de práctica) para abordar situaciones relacionadas con género?',
-    required: true,
-    options: [
-      { value: 'si', label: 'Sí' },
-      { value: 'no', label: 'No' },
-      { value: 'no_aplica', label: 'No aplica' },
-    ],
-  },
-
-  // Sección 6: Experiencias y reflexiones en Educación Física
+  // Sección 5: Experiencias y reflexiones en Educación Física
   {
     id: 'ef_definicion_perspectiva_genero',
-    section: SECTIONS[5],
+    section: SECTIONS[4],
     type: 'textarea',
     label:
       '¿Qué entiendes por "perspectiva de género"? ¿Cómo se relaciona la perspectiva de género con la enseñanza de la Educación Física?',
@@ -269,7 +238,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     id: 'ef_situacion_concreta',
-    section: SECTIONS[5],
+    section: SECTIONS[4],
     type: 'textarea',
     label:
       'Piensa en una situación concreta ocurrida durante una clase de tu práctica profesional de Educación Física que hayas relacionado con cuestiones de género. Describe qué ocurrió y explica qué hizo que interpretaras esa situación de esa manera.',
@@ -277,14 +246,14 @@ export const QUESTIONS: Question[] = [
   },
   {
     id: 'ef_acciones_estrategias',
-    section: SECTIONS[5],
+    section: SECTIONS[4],
     type: 'textarea',
     label: '¿Cómo actuaste ante esa situación? Describe las acciones, decisiones o estrategias que utilizaste y qué buscabas lograr con ellas.',
     required: true,
   },
   {
     id: 'ef_resultado_efecto',
-    section: SECTIONS[5],
+    section: SECTIONS[4],
     type: 'textarea',
     label:
       '¿Qué ocurrió después de tu actuación? Describe los efectos que observaste, si los hubo, en los estudiantes, en la dinámica de la clase o en tu propia forma de entender la situación.',
@@ -292,7 +261,7 @@ export const QUESTIONS: Question[] = [
   },
   {
     id: 'ef_aprendizajes_reflexiones',
-    section: SECTIONS[5],
+    section: SECTIONS[4],
     type: 'textarea',
     label:
       'A partir de esta experiencia, ¿qué aprendiste o qué comenzaste a cuestionarte sobre tu manera de enseñar Educación Física desde una perspectiva de género?',
@@ -300,24 +269,24 @@ export const QUESTIONS: Question[] = [
   },
   {
     id: 'ef_otras_experiencias',
-    section: SECTIONS[5],
+    section: SECTIONS[4],
     type: 'textarea',
     label:
       'Más allá de la situación que describiste, ¿has vivido otras experiencias durante tu práctica profesional que hayan influido en tu manera de entender o abordar el género en la enseñanza de la Educación Física? Si es así, describe alguna que consideres especialmente significativa.',
     required: true,
   },
 
-  // Sección 7: Comentarios finales
+  // Sección 6: Comentarios finales
   {
     id: 'mejoras_sugeridas',
-    section: SECTIONS[6],
+    section: SECTIONS[5],
     type: 'textarea',
     label: '¿Qué aspectos de tu formación docente relacionados con la perspectiva de género consideras que deberían mejorarse? ¿Por qué?',
     required: false,
   },
   {
     id: 'comentarios_adicionales',
-    section: SECTIONS[6],
+    section: SECTIONS[5],
     type: 'textarea',
     label: 'Comentarios adicionales (opcional)',
     required: false,
