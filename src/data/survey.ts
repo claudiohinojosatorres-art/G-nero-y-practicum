@@ -1,4 +1,4 @@
-export type QuestionType = 'text' | 'textarea' | 'number' | 'single' | 'likert' | 'yesno'
+export type QuestionType = 'text' | 'email' | 'textarea' | 'number' | 'single' | 'likert' | 'yesno'
 
 export interface QuestionOption {
   value: string
@@ -57,6 +57,13 @@ export const SECTION_INTROS: Partial<Record<(typeof SECTIONS)[number], string>> 
 export const QUESTIONS: Question[] = [
   // Sección 1: Datos generales
   {
+    id: 'email',
+    section: SECTIONS[0],
+    type: 'email',
+    label: 'Correo electrónico',
+    required: true,
+  },
+  {
     id: 'edad',
     section: SECTIONS[0],
     type: 'number',
@@ -83,13 +90,6 @@ export const QUESTIONS: Question[] = [
     type: 'text',
     label: '¿En qué semestre o año de la carrera te encuentras (o te encontrabas al momento del practicum)?',
     required: true,
-  },
-  {
-    id: 'mencion',
-    section: SECTIONS[0],
-    type: 'text',
-    label: '¿Cuál es tu especialidad o mención?',
-    required: false,
   },
   {
     id: 'tipo_establecimiento',
@@ -131,7 +131,7 @@ export const QUESTIONS: Question[] = [
     id: 'form_transversalidad',
     section: SECTIONS[1],
     type: 'likert',
-    label: 'Los cursos de mi carrera abordan la equidad de género de manera transversal.',
+    label: 'Los cursos de mi carrera abordan la perspectiva de género de manera transversal.',
     required: true,
     options: LIKERT_OPTIONS,
   },
@@ -147,7 +147,7 @@ export const QUESTIONS: Question[] = [
     id: 'form_continua',
     section: SECTIONS[1],
     type: 'likert',
-    label: 'Existen instancias de formación continua sobre género en mi institución formadora.',
+    label: 'Existen instancias de formación sobre perspectiva de género en mi institución formadora.',
     required: true,
     options: LIKERT_OPTIONS,
   },
@@ -157,7 +157,7 @@ export const QUESTIONS: Question[] = [
     id: 'obs_lenguaje_inclusivo',
     section: SECTIONS[2],
     type: 'likert',
-    label: 'En el aula donde realicé mi practicum, observé un uso de lenguaje inclusivo por parte del/la docente guía.',
+    label: 'En mi aula me preocupo de utilizar un lenguaje inclusivo para comunicarme con los estudiantes.',
     required: true,
     options: LIKERT_OPTIONS,
   },
@@ -165,7 +165,7 @@ export const QUESTIONS: Question[] = [
     id: 'obs_diferencias_trato',
     section: SECTIONS[2],
     type: 'likert',
-    label: 'Percibí diferencias en el trato hacia el estudiantado según su género.',
+    label: 'Tengo diferencias de trato hacia el estudiantado según su género.',
     required: true,
     options: LIKERT_OPTIONS,
   },
@@ -173,7 +173,7 @@ export const QUESTIONS: Question[] = [
     id: 'obs_materiales',
     section: SECTIONS[2],
     type: 'likert',
-    label: 'Los materiales didácticos utilizados representan de manera equitativa a distintos géneros.',
+    label: 'Los materiales didácticos utilizados representan equitativamente las distintas perspectivas de género.',
     required: true,
     options: LIKERT_OPTIONS,
   },
@@ -181,7 +181,7 @@ export const QUESTIONS: Question[] = [
     id: 'obs_distribucion_roles',
     section: SECTIONS[2],
     type: 'likert',
-    label: 'Observé una distribución equitativa de tareas y roles entre estudiantes de distintos géneros (ej. orden, liderazgo, aseo).',
+    label: 'Las tareas y roles se distribuyen de manera equitativa en el estudiantado, sin distinción de género.',
     required: true,
     options: LIKERT_OPTIONS,
   },
@@ -189,7 +189,7 @@ export const QUESTIONS: Question[] = [
     id: 'obs_participacion_equitativa',
     section: SECTIONS[2],
     type: 'likert',
-    label: 'El/la docente guía fomentó la participación equitativa de todo el estudiantado, sin distinción de género.',
+    label: 'Se fomenta la participación del estudiantado sin distinción de género.',
     required: true,
     options: LIKERT_OPTIONS,
   },

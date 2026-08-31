@@ -27,6 +27,15 @@ export function QuestionField({ question, value, onChange, error }: QuestionFiel
         />
       )}
 
+      {question.type === 'email' && (
+        <input
+          type="email"
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-purple-500 focus:outline-none"
+        />
+      )}
+
       {question.type === 'number' && (
         <input
           type="number"
