@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { QUESTIONS, SECTION_INTROS, SECTIONS } from '../data/survey'
+import { submitToSheet } from '../lib/sheets'
 import { addResponse } from '../lib/storage'
 import { QuestionField } from './QuestionField'
 
@@ -10,6 +11,7 @@ interface SurveyFormProps {
 export function SurveyForm({ onSubmitted }: SurveyFormProps) {
   const [answers, setAnswers] = useState<Record<string, string>>({})
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [submitting, setSubmitting] = useState(false)
 
   const visibleQuestions = useMemo(
     () =>
@@ -34,7 +36,7 @@ export function SurveyForm({ onSubmitted }: SurveyFormProps) {
     setErrors((prev) => ({ ...prev, [id]: '' }))
   }
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
 
     const newErrors: Record<string, string> = {}
@@ -51,7 +53,14 @@ export function SurveyForm({ onSubmitted }: SurveyFormProps) {
       return
     }
 
+    setSubmitting(true)
     addResponse(answers)
+    try {
+      await submitToSheet(answers)
+    } catch (err) {
+      console.error('No se pudo enviar la respuesta a la planilla, quedó guardada localmente.', err)
+    }
+    setSubmitting(false)
     onSubmitted()
   }
 
@@ -92,9 +101,10 @@ export function SurveyForm({ onSubmitted }: SurveyFormProps) {
 
       <button
         type="submit"
-        className="w-full rounded-md bg-purple-600 px-4 py-3 font-medium text-white hover:bg-purple-700"
+        disabled={submitting}
+        className="w-full rounded-md bg-purple-600 px-4 py-3 font-medium text-white hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-60"
       >
-        Enviar respuestas
+        {submitting ? 'Enviando...' : 'Enviar respuestas'}
       </button>
     </form>
   )
