@@ -36,8 +36,23 @@ export const SECTIONS = [
   'Observaciones durante el Practicum',
   'Percepciones y actitudes personales',
   'Experiencias personales',
+  'Experiencias y reflexiones en Educación Física',
   'Comentarios finales',
 ] as const
+
+/**
+ * Texto introductorio por sección, adaptado del cuestionario "Experiencias y
+ * reflexiones sobre la enseñanza con perspectiva de género en la práctica
+ * profesional de Educación Física" que dio origen a esa sección.
+ */
+export const SECTION_INTROS: Partial<Record<(typeof SECTIONS)[number], string>> = {
+  'Experiencias y reflexiones en Educación Física':
+    'Esta sección busca comprender cómo el futuro profesorado de Educación Física enfrenta, ' +
+    'interpreta y gestiona las situaciones vinculadas a la perspectiva de género durante su ' +
+    'práctica profesional. Interesan tus experiencias, percepciones y estrategias concretas: ' +
+    'no existen respuestas correctas o incorrectas. Lee con calma cada pregunta y responde con ' +
+    'la mayor profundidad posible, relatando situaciones reales cuando puedas.',
+}
 
 export const QUESTIONS: Question[] = [
   // Sección 1: Datos generales
@@ -251,17 +266,67 @@ export const QUESTIONS: Question[] = [
     ],
   },
 
-  // Sección 6: Comentarios finales
+  // Sección 6: Experiencias y reflexiones en Educación Física
+  {
+    id: 'ef_definicion_perspectiva_genero',
+    section: SECTIONS[5],
+    type: 'textarea',
+    label:
+      '¿Qué entiendes por "perspectiva de género"? ¿Cómo se relaciona la perspectiva de género con la enseñanza de la Educación Física?',
+    required: true,
+  },
+  {
+    id: 'ef_situacion_concreta',
+    section: SECTIONS[5],
+    type: 'textarea',
+    label:
+      'Describe una situación concreta ocurrida durante una clase de tu práctica profesional de Educación Física en la que el género o aspectos relacionados con él hayan influido, condicionado o sido relevantes en lo que ocurrió. Si es posible, incluye ejemplos concretos de lo ocurrido.',
+    required: true,
+  },
+  {
+    id: 'ef_acciones_estrategias',
+    section: SECTIONS[5],
+    type: 'textarea',
+    label:
+      '¿Qué tipo de acciones, decisiones o estrategias utilizaste para enfrentar o resolver esa situación? (Explica brevemente qué buscaste lograr con ellas).',
+    required: true,
+  },
+  {
+    id: 'ef_resultado_efecto',
+    section: SECTIONS[5],
+    type: 'textarea',
+    label:
+      '¿Qué resultado o efecto observaste luego de las decisiones que tomaste? ¿Cómo afectaron al clima de la clase, a los aprendizajes o a tu propia reflexión docente?',
+    required: true,
+  },
+  {
+    id: 'ef_origen_criterios',
+    section: SECTIONS[5],
+    type: 'textarea',
+    label:
+      '¿De dónde provienen las ideas, conocimientos o criterios que usaste para abordar la situación (por ejemplo, formación universitaria, experiencias previas, conversaciones, intuiciones personales, etc.)?',
+    required: true,
+  },
+  {
+    id: 'ef_aprendizajes_reflexiones',
+    section: SECTIONS[5],
+    type: 'textarea',
+    label:
+      'A partir de esta experiencia, ¿qué aprendizajes o reflexiones te dejó esa experiencia respecto a enseñar con perspectiva de género?',
+    required: true,
+  },
+
+  // Sección 7: Comentarios finales
   {
     id: 'mejoras_sugeridas',
-    section: SECTIONS[5],
+    section: SECTIONS[6],
     type: 'textarea',
     label: '¿Qué aspectos de la formación docente sobre género crees que deberían mejorarse?',
     required: false,
   },
   {
     id: 'comentarios_adicionales',
-    section: SECTIONS[5],
+    section: SECTIONS[6],
     type: 'textarea',
     label: 'Comentarios adicionales (opcional)',
     required: false,

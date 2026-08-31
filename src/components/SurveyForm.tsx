@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { QUESTIONS, SECTIONS } from '../data/survey'
+import { QUESTIONS, SECTION_INTROS, SECTIONS } from '../data/survey'
 import { addResponse } from '../lib/storage'
 import { QuestionField } from './QuestionField'
 
@@ -73,6 +73,9 @@ export function SurveyForm({ onSubmitted }: SurveyFormProps) {
             <h2 className="mb-4 border-b border-gray-200 pb-2 text-lg font-semibold text-gray-800">
               {section}
             </h2>
+            {SECTION_INTROS[section] && (
+              <p className="mb-6 text-sm text-gray-600">{SECTION_INTROS[section]}</p>
+            )}
             {sectionQuestions.map((q) => (
               <div key={q.id} id={`q-${q.id}`}>
                 <QuestionField
