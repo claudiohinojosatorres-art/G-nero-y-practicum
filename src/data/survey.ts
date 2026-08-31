@@ -291,14 +291,6 @@ export const QUESTIONS: Question[] = [
     required: true,
   },
   {
-    id: 'ef_origen_criterios',
-    section: SECTIONS[5],
-    type: 'textarea',
-    label:
-      '¿De dónde provenían las ideas, conocimientos o criterios que orientaron tu forma de actuar en esa situación? Por ejemplo, puedes considerar tu formación universitaria, experiencias previas, conversaciones con otras personas, conocimientos adquiridos fuera de la universidad o criterios personales.',
-    required: true,
-  },
-  {
     id: 'ef_aprendizajes_reflexiones',
     section: SECTIONS[5],
     type: 'textarea',
@@ -320,7 +312,7 @@ export const QUESTIONS: Question[] = [
     id: 'mejoras_sugeridas',
     section: SECTIONS[6],
     type: 'textarea',
-    label: '¿Qué aspectos de la formación docente sobre género crees que deberían mejorarse?',
+    label: '¿Qué aspectos de tu formación docente relacionados con la perspectiva de género consideras que deberían mejorarse? ¿Por qué?',
     required: false,
   },
   {
