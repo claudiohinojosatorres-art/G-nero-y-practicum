@@ -272,15 +272,14 @@ export const QUESTIONS: Question[] = [
     section: SECTIONS[5],
     type: 'textarea',
     label:
-      'Describe una situación concreta ocurrida durante una clase de tu práctica profesional de Educación Física en la que el género o aspectos relacionados con él hayan influido, condicionado o sido relevantes en lo que ocurrió. Si es posible, incluye ejemplos concretos de lo ocurrido.',
+      'Piensa en una situación concreta ocurrida durante una clase de tu práctica profesional de Educación Física que hayas relacionado con cuestiones de género. Describe qué ocurrió y explica qué hizo que interpretaras esa situación de esa manera.',
     required: true,
   },
   {
     id: 'ef_acciones_estrategias',
     section: SECTIONS[5],
     type: 'textarea',
-    label:
-      '¿Qué tipo de acciones, decisiones o estrategias utilizaste para enfrentar o resolver esa situación? (Explica brevemente qué buscaste lograr con ellas).',
+    label: '¿Cómo actuaste ante esa situación? Describe las acciones, decisiones o estrategias que utilizaste y qué buscabas lograr con ellas.',
     required: true,
   },
   {
@@ -288,7 +287,7 @@ export const QUESTIONS: Question[] = [
     section: SECTIONS[5],
     type: 'textarea',
     label:
-      '¿Qué resultado o efecto observaste luego de las decisiones que tomaste? ¿Cómo afectaron al clima de la clase, a los aprendizajes o a tu propia reflexión docente?',
+      '¿Qué ocurrió después de tu actuación? Describe los efectos que observaste, si los hubo, en los estudiantes, en la dinámica de la clase o en tu propia forma de entender la situación.',
     required: true,
   },
   {
@@ -296,7 +295,7 @@ export const QUESTIONS: Question[] = [
     section: SECTIONS[5],
     type: 'textarea',
     label:
-      '¿De dónde provienen las ideas, conocimientos o criterios que usaste para abordar la situación (por ejemplo, formación universitaria, experiencias previas, conversaciones, intuiciones personales, etc.)?',
+      '¿De dónde provenían las ideas, conocimientos o criterios que orientaron tu forma de actuar en esa situación? Por ejemplo, puedes considerar tu formación universitaria, experiencias previas, conversaciones con otras personas, conocimientos adquiridos fuera de la universidad o criterios personales.',
     required: true,
   },
   {
@@ -304,7 +303,15 @@ export const QUESTIONS: Question[] = [
     section: SECTIONS[5],
     type: 'textarea',
     label:
-      'A partir de esta experiencia, ¿qué aprendizajes o reflexiones te dejó esa experiencia respecto a enseñar con perspectiva de género?',
+      'A partir de esta experiencia, ¿qué aprendiste o qué comenzaste a cuestionarte sobre tu manera de enseñar Educación Física desde una perspectiva de género?',
+    required: true,
+  },
+  {
+    id: 'ef_otras_experiencias',
+    section: SECTIONS[5],
+    type: 'textarea',
+    label:
+      'Más allá de la situación que describiste, ¿has vivido otras experiencias durante tu práctica profesional que hayan influido en tu manera de entender o abordar el género en la enseñanza de la Educación Física? Si es así, describe alguna que consideres especialmente significativa.',
     required: true,
   },
 
